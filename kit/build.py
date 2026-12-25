@@ -138,6 +138,9 @@ THEME = '<script>try{var t=localStorage.getItem("hb-theme");if(t==="light"||t===
 PICK = '<script>(function(){var s,z="",l=(navigator.language||"").toLowerCase();try{s=localStorage.getItem("hb-lang")}catch(e){}try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}if(s==="km"||(!s&&(l.indexOf("km")===0||((!l||l.indexOf("en")===0)&&z==="Asia/Phnom_Penh"))))location.replace("km/"+location.search+location.hash)})()</script>'
 def icons(up): return '<link rel="manifest" href="%ssite.webmanifest"><link rel="icon" type="image/svg+xml" href="%sfavicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="%sfavicon-96x96.png"><link rel="apple-touch-icon" sizes="180x180" href="%sapple-touch-icon.png">' % ((up,) * 4)
 def logo(name): return LOGOS["heartbank"] if S["body"] == "heartbank" else (LOGOS[S["body"]] if S["body"] else "") + "<span>%s</span>" % esc(name)
+def to(up, h): return h if re.match(r"https?://", h) else up + h  # a link of the site's own (demo.json), or an address elsewhere
+def counter(up): return '<script src="%sanalytics.js?v=%s"></script>\n' % (up, h8(ROOT / "analytics.js")) if (ROOT / "analytics.js").exists() else ""  # a site with no visit counter gets none
+if not (ROOT / "analytics.js").exists() and ("counts visits" in W["small"]["en"] if not S.get("small") else "ounts visits" in S["small"]["en"]): die("demo.json: the small print says this site counts visits, and it has no analytics.js. Write its own \"small\"")
 def motion(up): return '<script src="%skit/logo-motion.js?v=%s" defer></script>' % (up, h8(KIT / "logo-motion.js")) if S["body"] in ("factory333", "siliconwat", "thonly") else ""
 def tag(b, lg):
     "what a chip says: the language when it is not the page's own, and night"
@@ -175,12 +178,12 @@ def page(lg):
             only = "" if b["km"] == km and not b["night"] else '<span class="tag">%s</span>' % esc(tag(b, lg))
             chips = "".join('<a class="chip" href="%s"%s aria-label="%s">%s</a>' % (link(o), ' lang="km"' if o["km"] else "", esc("%s, %s" % (title, tag(o, lg))), esc(tag(o, lg))) for o in r[1:])
             rows.append('<li><a class="go" href="%s" lang="en">%s<span>%s%s</span></a>%s%s%s</li>' % (link(b), '<span class="code">%s</span>' % esc(code) if code else "", esc(title), '<small>%s</small>' % esc("Stale: " + note) if note else "", only, '<span class="tag">%s</span>' % w("computer") if b["wide"] else "", chips))
-        extra = "".join('<a class="proto" href="%s%s"><span><b>%s</b><i>%s</i></span>%s</a>' % (up, esc(x["href"]), esc(pick(x["name"])), esc(pick(x["say"])), ARROW) for x in gr.get("links", []))
+        extra = "".join('<a class="proto" href="%s"><span><b>%s</b><i>%s</i></span>%s</a>' % (esc(to(up, x["href"])), esc(pick(x["name"])), esc(pick(x["say"])), ARROW) for x in gr.get("links", []))
         sheets.append('<dialog id="%s" aria-labelledby="h-%s"><div class="sheet"><div class="top"><div><h2 id="h-%s">%s</h2>%s</div><button type="button" class="x" data-close aria-label="%s"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>%s<a class="onwall" href="%swall.html#%s">%s%s</a>%s</ul></div></dialog>'
                       % (gr["id"], gr["id"], gr["id"], name, "<p>%s</p>" % say if say and not many else "", w("close"), extra, up, gr["id"], w("on_wall"), ARROW, ("" if many else "<ul>") + "".join(rows)))
     if sorted(linked) != sorted(b["href"] for b in boards): die("the %s page links %d boards, the canvases hold %d" % (lg, len(linked), len(boards)))
     first = S.get("start")
-    starts = ('<a class="start proto1" href="%s%s"><span class="eyebrow">%s</span><b>%s</b><i>%s</i><span class="cta">%s</span></a>' % (up, esc(first["href"]), w("start"), esc(pick(first["name"])), esc(pick(first["say"])), ARROW) if first else "")
+    starts = ('<a class="start proto1" href="%s"><span class="eyebrow">%s</span><b>%s</b><i>%s</i><span class="cta">%s</span></a>' % (esc(to(up, first["href"])), w("start"), esc(pick(first["name"])), esc(pick(first["say"])), ARROW) if first else "")
     strip = "".join('<img src="%s%s" width="390" height="800" alt="" loading="lazy">' % (up, cov(b)) for b in (pins(km) * 3)[:9])
     starts += '<a class="start" href="%swall.html"><span class="say2">%s<b>%s</b><i>%s</i><span class="cta">%s%s</span></span><span class="strip" aria-hidden="true">%s</span></a>' % (up, "" if first else '<span class="eyebrow">%s</span>' % w("start"), w("wall"), w("wall_how"), w("wall_go"), ARROW, strip)
     ps = [up + cov(b) for b in pins(km)]
@@ -198,8 +201,7 @@ def page(lg):
 {icons(up)}
 {FONTS}
 <style>{VARS}</style><link rel="stylesheet" href="{up}kit/shell.css?v={h8(KIT / "shell.css")}">
-<script src="{up}analytics.js?v={h8(ROOT / "analytics.js")}"></script>
-<script src="{up}kit/shell.js?v={h8(KIT / "shell.js")}" defer></script>{motion(up)}
+{counter(up)}<script src="{up}kit/shell.js?v={h8(KIT / "shell.js")}" defer></script>{motion(up)}
 </head>
 <body>
 <a class="skip" href="#drawings">{w("skip")}</a>
@@ -242,8 +244,7 @@ def wall():
 {icons("")}
 {FONTS}
 <style>{VARS}</style><link rel="stylesheet" href="kit/wall.css?v={h8(KIT / "wall.css")}">
-<script src="analytics.js?v={h8(ROOT / "analytics.js")}"></script>
-</head>
+{counter("")}</head>
 <body>
 <header><a class="brand" id="home" href="./">{logo(S["name"])}</a><nav id="tabs"></nav><div class="seg" id="lang"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="km" lang="km">ខ្មែរ</button></div></header>
 <main id="stage"><div id="world"></div></main>

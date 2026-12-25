@@ -7,6 +7,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 header { position: fixed; z-index: 5; inset: 10px 10px auto; display: grid; grid-template: "b l" 48px "t t" 48px / 1fr auto; padding: 4px 8px 4px 16px; align-items: center; border-radius: 28px; background: var(--bg); box-shadow: 0 8px 30px rgba(10, 8, 24, .16); }
 .brand { grid-area: b; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 20px; letter-spacing: -.01em; color: inherit; text-decoration: none; white-space: nowrap; }
 .brand .word { --b: calc(.68em * 1.1 / .7534); } .brand .word svg { display: inline; width: var(--b); height: var(--b); color: var(--accent); vertical-align: baseline; margin: calc(var(--b) * -.09312) calc(var(--b) * -.09312 - 1px) calc(var(--b) * -.15333) calc(var(--b) * -.15343 + 1px); }
+.brand .body-logo + span { font-size: 16px; }  /* a site's own name can be long: it must not reach the language switch */
 .brand sup { font-size: .55em; font-weight: 500; vertical-align: .62em; line-height: 0; }
 .seg { grid-area: l; display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px; font-size: 14px; }
 .seg button { padding: 4px 12px; border-radius: 999px; color: var(--ink-dim); } .seg [aria-pressed="true"] { background: var(--ink); color: var(--bg); }
@@ -28,7 +29,7 @@ header { position: fixed; z-index: 5; inset: 10px 10px auto; display: grid; grid
 .zoom button { min-width: 44px; height: 44px; border-radius: 999px; font-size: 20px; } #fit { font-size: 14px; font-weight: 600; padding: 0 12px; }
 .hint { position: fixed; z-index: 4; left: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); margin: 0; max-width: calc(100vw - 190px); padding: 8px 16px; border-radius: 20px; background: var(--bg); color: var(--ink-dim); font-size: 14px; transition: opacity .4s; } .hint.gone { opacity: 0; pointer-events: none; }
 @media (min-width: 1024px) {
-  header { inset: 14px auto 14px 14px; width: 280px; grid-template: "b l" 52px "t t" 1fr / 1fr auto; padding: 10px 12px 10px 18px; }
+  header { inset: 14px auto 14px 14px; width: 308px; grid-template: "b l" 52px "t t" 1fr / 1fr auto; padding: 10px 12px 10px 18px; }
   #tabs { flex-direction: column; align-self: stretch; overflow: hidden auto; margin: 8px -12px 0 -18px; padding: 4px 10px; -webkit-mask: none; mask: none; scrollbar-width: thin; min-height: 0; scroll-snap-type: none; }
   .tab { white-space: normal; text-align: left; padding: 9px 12px; border-radius: 16px; display: flex; justify-content: space-between; gap: 10px; line-height: 1.4; }
   .tab.sub { margin-left: 14px; }

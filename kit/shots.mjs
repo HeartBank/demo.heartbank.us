@@ -21,11 +21,12 @@ async function stamp(f, source, note) {
   await run("python3", [STAMP, path.join(ROOT, f), "--source", source, "--rights", "reserved", "--credit", SITE.media.credit, "--depicts", "no identifiable person", "--consent", "n/a", "--disclosure", `https://${SITE.host}/`, "--register", SITE.media.register, "--note", note]);
 }
 async function take(pg, m) {
-  const k = m.w / 390, h = Math.round(800 * k); // a computer-wide drawing is shot whole and shrunk to the same picture
-  await pg.setViewport({ width: m.w, height: h, deviceScaleFactor: 1 / k });
+  const full = Math.round(800 * m.w / 390), short = m.w >= 1000 && m.h < full * .8; // a computer-wide drawing is shot whole and shrunk; one too short to fill the picture gives its left part instead
+  const h = short ? Math.max(800, m.h) : full, cw = short ? Math.round(h * 390 / 800) : m.w;
+  await pg.setViewport({ width: m.w, height: h, deviceScaleFactor: 390 / cw });
   const r = await pg.goto(at + m.href, { waitUntil: "load", timeout: 20000 }); if (!r.ok()) throw new Error("HTTP " + r.status());
   await pg.evaluate(() => Promise.race([document.fonts.ready, new Promise((ok) => setTimeout(ok, 4000))])); await new Promise((ok) => setTimeout(ok, 150));
-  await pg.screenshot({ path: path.join(ROOT, m.cover), type: "webp", quality: 80 }); await stamp(m.cover, "screen", "A picture of one of this site's own drawings."); have[m.cover] = m.deps;
+  await pg.screenshot({ path: path.join(ROOT, m.cover), type: "webp", quality: 80, clip: { x: 0, y: 0, width: cw, height: h } }); await stamp(m.cover, "screen", "A picture of one of this site's own drawings."); have[m.cover] = m.deps;
 }
 try {
   const q = [...todo];
