@@ -1,0 +1,64 @@
+{
+ "$comment": "What makes this demo site itself. The template is kit/ (a copy of brand.333.eco/demo/).",
+ "host": "demo.heartbank.us",
+ "name": "heartbank.us",
+ "body": "heartbank",
+ "accent": [
+  "#c8102e",
+  "#ff5a6e"
+ ],
+ "canvases": [
+  {}
+ ],
+ "hero": {
+  "pins": [
+   "Phone.html",
+   "PhoneDark.html",
+   "PhoneKm.html",
+   "Phone.html",
+   "PhoneDark.html"
+  ],
+  "h1": {
+   "en": "The heartbank.us page, kept still.",
+   "km": "ទំព័រ heartbank.us រក្សាទុកឱ្យនៅដដែល"
+  },
+  "lede": {
+   "en": "Pictures of the page as it went live on December 23, 2026, in English and Khmer. The live page is the one to trust.",
+   "km": "រូបភាពនៃទំព័រ ពេលវាចេញផ្សាយនៅថ្ងៃទី 23 ខែធ្នូ ឆ្នាំ 2026 ជាភាសាអង់គ្លេស និងភាសាខ្មែរ។ សូមជឿលើទំព័រពិតដែលកំពុងដំណើរការ។"
+  }
+ },
+ "og": {
+  "title": "heartbank.us: drawings",
+  "description": "The heartbank.us page as it went live on December 23, 2026, in English and Khmer, on a phone and on a computer.",
+  "alt": "A woman draws a phone screen at a table. Pictures of the heartbank.us page hang from a line on the wall above her."
+ },
+ "groups": [
+  {
+   "id": "page",
+   "pages": [
+    "us"
+   ],
+   "name": {
+    "en": "The front page",
+    "km": "ទំព័រមុខ"
+   },
+   "say": {
+    "en": "Thank the kindness you are about to do. On a phone and on a computer, by day and by night.",
+    "km": "អរគុណចំពោះទង្វើល្អ ដែលអ្នកហៀបនឹងធ្វើ។ នៅលើទូរសព្ទ និងកុំព្យូទ័រ ពេលថ្ងៃ និងពេលយប់។"
+   },
+   "covers": [
+    "Phone.html",
+    "PhoneDark.html",
+    "PhoneKm.html"
+   ]
+  }
+ ],
+ "small": {
+  "en": "HeartBank® is a data bank of gratitude. It is not a chartered bank or financial institution; it does not provide banking services, hold deposits, or extend credit. These are still pictures of a page. They charge nobody, and nothing here can be used. The Khmer is our own placeholder until a native reader approves it. Hidden from search by named crawler; shareable by link. This site counts visits without cookies.",
+  "km": "HeartBank® ជាឃ្លាំងទិន្នន័យនៃការដឹងគុណ។ វាមិនមែនជាធនាគារមានអាជ្ញាប័ណ្ណ ឬស្ថាប័នហិរញ្ញវត្ថុទេ ហើយមិនផ្តល់សេវាធនាគារ មិនទទួលរក្សាប្រាក់បញ្ញើ ឬផ្តល់ឥណទានឡើយ។ ទាំងនេះជារូបភាពនៃទំព័រមួយ។ វាមិនគិតប្រាក់ពីនរណាទេ ហើយគ្មានអ្វីនៅទីនេះអាចប្រើបានឡើយ។ ភាសាខ្មែរនេះជាសេចក្តីព្រាងរបស់យើង រង់ចាំការពិនិត្យពីអ្នកភាសាខ្មែរ។ ទំព័រនេះមិនបង្ហាញក្នុងម៉ាស៊ីនស្វែងរកទេ តែអាចចែករំលែកតាមតំណបាន។ ទំព័រនេះរាប់ចំនួនអ្នកមកមើលដោយមិនប្រើខូគី។"
+ },
+ "media": {
+  "register": "M-0088",
+  "credit": "HeartBank®"
+ }
+}
