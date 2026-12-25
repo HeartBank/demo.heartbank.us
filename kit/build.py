@@ -87,6 +87,17 @@ for gr in S.get("groups") or [{"id": k.replace("/", "-"), "pages": [k], "name": 
     parts = [dict(x, rows=[r for k, r in rows.items() if k[0] in x["pages"]]) for x in gr.get("parts") or [{"pages": gr["pages"]}]]
     groups.append(dict(gr, parts=parts, rows=[r for x in parts for r in x["rows"]], boards=[b for x in parts for r in x["rows"] for b in r]))
 if set(pages) - used: die("demo.json: no group shows these pages: " + ", ".join(sorted(set(pages) - used)))
+# A card is an ADDRESS (founder 2026-12-25): the domain's own page, then thank., then the rest as a visitor meets them, another domain's last.
+# A site that draws one address only says which ("address"), and its sections are the cards.
+OWN = HOST.removeprefix("demo."); isaddr = lambda n: bool(re.fullmatch(r"(<tag>\.)?([a-z0-9-]+\.)+[a-z]{2,}", n)); names = [(gr["name"]["en"], gr["name"]["km"]) for gr in groups]
+if S.get("address"):
+    if not isaddr(S["address"]) or any(isaddr(a) or isaddr(b) for a, b in names): die("demo.json: \"address\" is for a site that draws ONE address; its cards are that address's sections, not addresses")
+else:
+    for a, b in names:
+        if not isaddr(a) or a != b: die("demo.json: the card \"%s\" is not an address, written the same in both languages. Name it by its address and put the product in \"parts\"; if every drawing here is of one address, say \"address\": \"%s\"" % (a, OWN))
+    if len({a for a, _ in names}) < len(names): die("demo.json: two cards share an address; make them parts of one")
+    rank = lambda a: 0 if a == OWN else 1 if a == "thank." + OWN else 2 if a.endswith("." + OWN) else 3; ranks = [rank(a) for a, _ in names]
+    if ranks != sorted(ranks): die("demo.json: the cards' order is %s, thank.%s, its other addresses, then other domains'. Now: %s" % (OWN, OWN, ", ".join(a for a, _ in names)))
 
 # ── covers: a small picture of the real drawing, stamped with what it was taken from ──
 def deps(b):

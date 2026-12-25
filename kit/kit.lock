@@ -1,8 +1,8 @@
 {
- "version": "0.2.0",
+ "version": "0.3.0",
  "files": {
   "art.py": "833f60bcc65e2075dcab8f9599cd529b4b9c8ac903351c7dba03b7d3587c79b3",
-  "build.py": "9dfee7e8ced8a7948cabace2ee8b4b597883373fa40646bf8df3315ad0ebc9af",
+  "build.py": "c85137967a620fdb5432ce1f33045c9e57c23420e4bf6a10858212f0ed6854cf",
   "check.py": "c215bdaff5a546ef78028c9e8015f0dac76fea62e002f1373294dd7a02d03576",
   "logo-motion.js": "32b259121691540ba63768522f4167128fdfab83adff15efc399bb3394256e55",
   "logos.json": "3a733fea5b5da50bff16e51d4b369397431401006a95d665934e77096093937d",
